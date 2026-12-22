@@ -23,6 +23,16 @@ dev = [
     "pre-commit>=3.7",
 ]
 
+[tool.uv]
+# Home Assistant pins its Bluetooth stack in package_constraints.txt, which uv
+# does not read. The test harness patches into these, so keep them on HA's pins.
+constraint-dependencies = [
+    "bleak==3.0.2",
+    "bleak-retry-connector==4.7.1",
+    "bluetooth-auto-recovery==1.6.4",
+    "habluetooth==7.1.2",
+]
+
 [tool.ruff]
 line-length = 88
 target-version = "py314"

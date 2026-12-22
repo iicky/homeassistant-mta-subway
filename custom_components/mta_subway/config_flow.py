@@ -34,6 +34,12 @@ def _line_selector() -> Any:
     )
 
 
+def _schema(fields: dict[Any, Any]) -> Any:
+    # HA 2026.10+ types data_schema as probatio.Schema and aliases voluptuous to
+    # probatio at runtime; older releases take voluptuous. Untyped fits both.
+    return vol.Schema(fields)
+
+
 class MTASubwayConfigFlow(ConfigFlow, domain=DOMAIN):
     """Handle the MTA Subway config flow."""
 
@@ -45,7 +51,7 @@ class MTASubwayConfigFlow(ConfigFlow, domain=DOMAIN):
         if user_input is None:
             return self.async_show_form(
                 step_id="user",
-                data_schema=vol.Schema({vol.Required(CONF_LINE): _line_selector()}),
+                data_schema=_schema({vol.Required(CONF_LINE): _line_selector()}),
             )
         return self.async_create_entry(title="MTA Subway", data=user_input)
 
@@ -72,7 +78,7 @@ class MTASubwayOptionsFlow(OptionsFlow):
         )
         return self.async_show_form(
             step_id="init",
-            data_schema=vol.Schema(
+            data_schema=_schema(
                 {vol.Required(CONF_LINE, default=current_lines): _line_selector()}
             ),
         )
