@@ -1,0 +1,27 @@
+{
+    "config": {
+        "step": {
+            "user": {
+                "title": "MTA Subway",
+                "description": "Wähle die U-Bahn-Linien aus, die du verfolgen möchtest.",
+                "data": {
+                    "line": "Linien"
+                }
+            }
+        },
+        "abort": {
+            "already_configured": "MTA Subway ist bereits eingerichtet."
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "title": "U-Bahn-Linien der MTA",
+                "description": "U-Bahn-Linien hinzufügen oder entfernen.",
+                "data": {
+                    "line": "Linien"
+                }
+            }
+        }
+    }
+}
