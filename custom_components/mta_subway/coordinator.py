@@ -8,7 +8,10 @@ from dataclasses import dataclass
 import aiohttp
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
-from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
+from homeassistant.helpers.update_coordinator import (
+    TimestampDataUpdateCoordinator,
+    UpdateFailed,
+)
 from pydantic import ValidationError
 
 from .const import (
@@ -25,7 +28,7 @@ _LOGGER = logging.getLogger(__name__)
 REQUEST_TIMEOUT = aiohttp.ClientTimeout(total=15)
 
 
-class MTASubwayCoordinator(DataUpdateCoordinator[dict[str, Route]]):
+class MTASubwayCoordinator(TimestampDataUpdateCoordinator[dict[str, Route]]):
     """Polls subwaynow.app once and shares parsed routes with all line sensors."""
 
     def __init__(self, hass: HomeAssistant) -> None:
@@ -57,7 +60,7 @@ class MTASubwayCoordinator(DataUpdateCoordinator[dict[str, Route]]):
         return parsed.routes
 
 
-class MTAAlertsCoordinator(DataUpdateCoordinator[list[AlertEntity]]):
+class MTAAlertsCoordinator(TimestampDataUpdateCoordinator[list[AlertEntity]]):
     """Polls the MTA camsys subway-alerts JSON feed."""
 
     def __init__(self, hass: HomeAssistant) -> None:
