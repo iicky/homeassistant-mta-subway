@@ -16,6 +16,13 @@ updates:
       interval: "weekly"
     commit-message:
       prefix: "deps"
+    # pytest-homeassistant-custom-component pins these to exact versions, so a
+    # standalone bump can never resolve. They move with the home-assistant group.
+    ignore:
+      - dependency-name: "pydantic"
+      - dependency-name: "pytest"
+      - dependency-name: "pytest-asyncio"
+      - dependency-name: "pytest-cov"
     groups:
       home-assistant:
         patterns:
@@ -25,5 +32,4 @@ updates:
         patterns:
           - "ruff"
           - "pyright"
-          - "pytest*"
           - "pre-commit"
