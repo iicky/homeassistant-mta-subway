@@ -32,6 +32,10 @@ constraint-dependencies = [
     "bluetooth-auto-recovery==1.6.4",
     "habluetooth==7.1.2",
 ]
+# Home Assistant 2026.10 pins Pillow 12.3.0, which has open security advisories
+# fixed in 13.0.0. The test harness cannot move past HA 2026.10 yet, so override
+# the pin in the dev lock. Drop this once the harness supports HA 2026.12.
+override-dependencies = ["pillow>=13.0.0"]
 
 [tool.ruff]
 line-length = 88
