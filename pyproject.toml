@@ -1,6 +1,6 @@
 [project]
 name = "homeassistant-mta-subway"
-version = "0.4.1"
+version = "0.4.2"
 description = "Home Assistant integration for NYC MTA Subway service status"
 readme = "README.md"
 license = { text = "MIT" }
