@@ -21,20 +21,37 @@ A Home Assistant integration that surfaces NYC subway service status, alerts, an
 - **Config flow** — set up entirely from the Home Assistant UI, no YAML required
 - **Options flow** — add or remove tracked lines after install without reinstalling
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
-### HACS (recommended)
+[![Open your Home Assistant instance and open this repository in the Marketplace or HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=iicky&repository=homeassistant-mta-subway&category=integration)
+
+The button opens this repository in the Marketplace on Home Assistant 2026.11 or newer, and in HACS on older versions.
+
+### Marketplace (Home Assistant 2026.11 or newer)
+
+The Marketplace is built into Home Assistant and replaces HACS. HACS can't be installed on these versions.
+
+1. Go to **Settings** → **Marketplace**
+2. Select **Add from link** in the upper-right corner
+3. Enter `iicky/homeassistant-mta-subway` and select **Add**. The Marketplace asks you to connect GitHub if you haven't yet.
+4. Open **MTA Subway** in the list and install it
+
+If you installed this integration with HACS before upgrading, the Marketplace takes it over automatically and keeps updating it.
+
+### HACS (Home Assistant 2026.10 or older)
 
 1. Open HACS in Home Assistant
 2. Go to **Integrations** → **⋮ menu** → **Custom repositories**
 3. Add `https://github.com/iicky/homeassistant-mta-subway` as an **Integration**
 4. Install **MTA Subway** and restart Home Assistant
 
-> Once this integration is accepted into HACS Default, steps 2–3 will be unnecessary — you'll be able to find it directly in HACS search.
+> Once this integration is in the default catalog, adding the repository is unnecessary: you'll find it by searching the Marketplace or HACS.
 
 ### Manual
 
 Copy the `custom_components/mta_subway` directory into your Home Assistant `config/custom_components/` directory and restart.
+<!-- ha-marketplace:exclude-end -->
 
 ## Configuration
 
@@ -54,8 +71,8 @@ For each tracked line, the integration creates:
 | Entity | Type | State |
 |---|---|---|
 | `sensor.mta_subway_<line>` | Sensor | Overall service status (e.g. `Good Service`) |
-| `sensor.mta_subway_<line>_north` | Sensor | Northbound status, or unavailable if not reported |
-| `sensor.mta_subway_<line>_south` | Sensor | Southbound status |
+| `sensor.mta_subway_<line>_northbound` | Sensor | Northbound status, or unavailable if not reported |
+| `sensor.mta_subway_<line>_southbound` | Sensor | Southbound status, or unavailable if not reported |
 | `binary_sensor.mta_subway_<line>_planned_work` | Binary | On if active planned-work alert |
 | `binary_sensor.mta_subway_<line>_delays` | Binary | On if active delay alert |
 | `binary_sensor.mta_subway_<line>_service_change` | Binary | On if active service-change/reroute/suspension |
