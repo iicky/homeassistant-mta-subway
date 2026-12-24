@@ -2,6 +2,7 @@
     "domain": "mta_subway",
     "name": "MTA Subway",
     "after_dependencies": ["http"],
+    "categories": ["vehicles_transport.public_transport"],
     "codeowners": ["@iicky"],
     "config_flow": true,
     "documentation": "https://github.com/iicky/homeassistant-mta-subway",
