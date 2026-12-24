@@ -13,8 +13,9 @@ from homeassistant.components.http import (
 )
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
+from homeassistant.helpers import config_validation as cv
 
-from .const import ICONS_BASE
+from .const import DOMAIN, ICONS_BASE
 from .coordinator import MTAAlertsCoordinator, MTASubwayCoordinator, MTASubwayData
 
 if TYPE_CHECKING:
@@ -24,6 +25,9 @@ if TYPE_CHECKING:
 type MTASubwayConfigEntry = ConfigEntry[MTASubwayData]
 
 PLATFORMS: list[Platform] = [Platform.SENSOR, Platform.BINARY_SENSOR]
+
+# Set up from the UI only; legacy YAML is imported through the sensor platform.
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)  # pyright: ignore[reportUnknownMemberType, reportUnknownVariableType]
 
 _ICONS_DIR = Path(__file__).parent / "icons"
 
